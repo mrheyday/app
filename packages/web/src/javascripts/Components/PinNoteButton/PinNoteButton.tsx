@@ -1,4 +1,3 @@
-import { VisuallyHidden } from '@reach/visually-hidden'
 import { observer } from 'mobx-react-lite'
 import { FunctionComponent, useCallback, useMemo } from 'react'
 import Icon from '@/Components/Icon/Icon'
@@ -45,7 +44,6 @@ const PinNoteButton: FunctionComponent<Props> = ({ className = '', notesControll
       title={label}
       aria-label={label}
     >
-      <VisuallyHidden>Pin selected notes</VisuallyHidden>
       <Icon type="pin" className="block" />
     </button>
   )

@@ -26,11 +26,11 @@ export const usePopoverCloseOnClickOutside = ({
       const isPopoverInModal = popoverElement?.closest('[aria-modal="true"]')
       const isDescendantOfModal = isPopoverInModal ? false : !!target.closest('[aria-modal="true"]')
 
-      if (!isDescendantOfMenu && !isAnchorElement && !isDescendantOfChildPopover && !isDescendantOfModal) {
-        if (!disabled) {
-          togglePopover?.()
-        }
-      }
+      // if (!isDescendantOfMenu && !isAnchorElement && !isDescendantOfChildPopover && !isDescendantOfModal) {
+      //   if (!disabled) {
+      //     togglePopover?.()
+      //   }
+      // }
     }
 
     document.addEventListener('click', closeIfClickedOutside, { capture: true })

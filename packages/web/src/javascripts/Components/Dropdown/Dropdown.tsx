@@ -1,19 +1,15 @@
-import { ListboxArrow, ListboxInput, ListboxList, ListboxPopover } from '@reach/listbox'
-import '@reach/listbox/styles.css'
-import { VisuallyHidden } from '@reach/visually-hidden'
-import { FunctionComponent } from 'react'
+// import '@reach/listbox/styles.css'
 import Icon from '@/Components/Icon/Icon'
 import { DropdownItem } from './DropdownItem'
-import StyledListboxButton from './StyledListboxButton'
-import StyledListboxOption from './StyledListboxOption'
 import { classNames } from '@standardnotes/snjs'
+import * as Select from '@radix-ui/react-select'
 
 type DropdownProps = {
   id: string
   label: string
   items: DropdownItem[]
   value: string
-  onChange: (value: string, item: DropdownItem) => void
+  onChange: (value: string) => void
   disabled?: boolean
   classNameOverride?: {
     wrapper?: string
@@ -24,90 +20,68 @@ type DropdownProps = {
   portal?: boolean
 }
 
-type ListboxButtonProps = DropdownItem & {
-  isExpanded: boolean
-}
+const Dropdown = ({ label, value, onChange, items, disabled, classNameOverride = {}, fullWidth }: DropdownProps) => {
+  const selected = items.find((item) => item.value === value)
 
-const CustomDropdownButton: FunctionComponent<ListboxButtonProps> = ({
-  label,
-  isExpanded,
-  icon,
-  iconClassName = '',
-}) => (
-  <>
-    <div className="flex items-center">
-      {icon ? (
-        <div className="mr-2 flex">
-          <Icon type={icon} className={iconClassName} size="small" />
-        </div>
-      ) : null}
-      <div className="text-base lg:text-sm">{label}</div>
-    </div>
-    <ListboxArrow className={`flex ${isExpanded ? 'rotate-180' : ''}`}>
-      <Icon type="menu-arrow-down" className="text-passive-1" size="small" />
-    </ListboxArrow>
-  </>
-)
-
-const Dropdown: FunctionComponent<DropdownProps> = ({
-  id,
-  label,
-  items,
-  value,
-  onChange,
-  disabled,
-  classNameOverride = {},
-  fullWidth,
-  portal = true,
-}) => {
-  const labelId = `${id}-label`
-
-  const handleChange = (value: string) => {
-    const selectedItem = items.find((item) => item.value === value) as DropdownItem
-
-    onChange(value, selectedItem)
+  if (!selected) {
+    return null
   }
 
   return (
-    <div className={classNameOverride.wrapper}>
-      <VisuallyHidden id={labelId}>{label}</VisuallyHidden>
-      <ListboxInput value={value} onChange={handleChange} aria-labelledby={labelId} disabled={disabled}>
-        <StyledListboxButton
-          className={classNames('w-full', !fullWidth && 'md:w-fit', classNameOverride.button)}
-          children={({ value, label, isExpanded }) => {
-            const current = items.find((item) => item.value === value)
-            const icon = current ? current?.icon : null
-            const iconClassName = current ? current?.iconClassName : null
-            return CustomDropdownButton({
-              value: value ? value : label.toLowerCase(),
-              label,
-              isExpanded,
-              ...(icon ? { icon } : null),
-              ...(iconClassName ? { iconClassName } : null),
-            })
-          }}
-        />
-        <ListboxPopover
-          portal={portal}
-          className={classNames('sn-dropdown sn-dropdown-popover', classNameOverride.popover)}
-        >
-          <div className="sn-component">
-            <ListboxList>
-              {items.map((item) => (
-                <StyledListboxOption key={item.value} value={item.value} label={item.label} disabled={item.disabled}>
-                  {item.icon ? (
-                    <div className="mr-3 flex">
-                      <Icon type={item.icon} className={item.iconClassName ?? ''} size="small" />
-                    </div>
-                  ) : null}
-                  <div className="text-base lg:text-sm">{item.label}</div>
-                </StyledListboxOption>
-              ))}
-            </ListboxList>
+    <Select.Root value={value} onValueChange={onChange} disabled={disabled}>
+      <Select.Trigger
+        className={classNames(
+          'flex w-full min-w-[13.75rem] items-center justify-between rounded border border-border bg-default py-1.5 px-3.5 text-sm text-text',
+          !fullWidth && 'md:w-fit',
+          'disabled:opacity-50',
+          classNameOverride.button,
+        )}
+        aria-label={label}
+      >
+        <Select.Value aria-label={selected.label}>
+          <div className="flex items-center">
+            {selected.icon ? (
+              <div className="mr-2 flex">
+                <Icon type={selected.icon} className={selected.iconClassName} size="small" />
+              </div>
+            ) : null}
+            <div className="text-base lg:text-sm">{selected.label}</div>
           </div>
-        </ListboxPopover>
-      </ListboxInput>
-    </div>
+        </Select.Value>
+        <Select.Icon>
+          <Icon type="menu-arrow-down" className="text-passive-1" size="small" />
+        </Select.Icon>
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Content className={classNames('rounded border border-border bg-default', classNameOverride.popover)}>
+          <Select.Viewport>
+            {items.map((item) => (
+              <Select.Item
+                className={classNames(
+                  'cursor-pointer bg-transparent py-1.5 px-3.5 text-sm text-text',
+                  '[&[data-highlighted]]:bg-contrast',
+                  '[&[data-state="checked"]]:bg-info-backdrop [&[data-state="checked"]]:font-semibold [&[data-state="checked"]]:text-info',
+                )}
+                key={item.value}
+                value={item.value}
+                disabled={item.disabled}
+              >
+                <Select.ItemText>
+                  <div className="flex items-center">
+                    {item.icon ? (
+                      <div className="mr-3 flex">
+                        <Icon type={item.icon} className={item.iconClassName ?? ''} size="small" />
+                      </div>
+                    ) : null}
+                    <div className="text-base lg:text-sm">{item.label}</div>
+                  </div>
+                </Select.ItemText>
+              </Select.Item>
+            ))}
+          </Select.Viewport>
+        </Select.Content>
+      </Select.Portal>
+    </Select.Root>
   )
 }
 

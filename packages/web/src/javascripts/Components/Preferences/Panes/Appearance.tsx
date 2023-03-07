@@ -90,8 +90,9 @@ const Appearance: FunctionComponent<Props> = ({ application }) => {
     setUseDeviceSettings(!useDeviceSettings)
   }
 
-  const changeAutoLightTheme = (value: string, item: DropdownItem) => {
-    if (item.icon === PremiumFeatureIconName) {
+  const changeAutoLightTheme = (value: string) => {
+    const item = themeItems.find((theme) => theme.value === value)
+    if (item && item.icon === PremiumFeatureIconName) {
       premiumModal.activate(`${item.label} theme`)
     } else {
       application.setPreference(PrefKey.AutoLightThemeIdentifier, value as FeatureIdentifier).catch(console.error)
@@ -99,8 +100,9 @@ const Appearance: FunctionComponent<Props> = ({ application }) => {
     }
   }
 
-  const changeAutoDarkTheme = (value: string, item: DropdownItem) => {
-    if (item.icon === PremiumFeatureIconName) {
+  const changeAutoDarkTheme = (value: string) => {
+    const item = themeItems.find((theme) => theme.value === value)
+    if (item && item.icon === PremiumFeatureIconName) {
       premiumModal.activate(`${item.label} theme`)
     } else {
       application.setPreference(PrefKey.AutoDarkThemeIdentifier, value as FeatureIdentifier).catch(console.error)
