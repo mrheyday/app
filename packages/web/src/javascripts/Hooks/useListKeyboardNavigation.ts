@@ -29,6 +29,9 @@ export const useListKeyboardNavigation = (
   const keyDownHandler = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === KeyboardKey.Up || e.key === KeyboardKey.Down) {
+        if ((e.target as HTMLElement).closest('[data-radix-popper-content-wrapper]')) {
+          return
+        }
         e.preventDefault()
       } else {
         return

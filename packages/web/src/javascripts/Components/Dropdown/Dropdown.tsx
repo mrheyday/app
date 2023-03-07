@@ -52,35 +52,39 @@ const Dropdown = ({ label, value, onChange, items, disabled, classNameOverride =
           <Icon type="menu-arrow-down" className="text-passive-1" size="small" />
         </Select.Icon>
       </Select.Trigger>
-      <Select.Portal>
-        <Select.Content className={classNames('rounded border border-border bg-default', classNameOverride.popover)}>
-          <Select.Viewport>
-            {items.map((item) => (
-              <Select.Item
-                className={classNames(
-                  'cursor-pointer bg-transparent py-1.5 px-3.5 text-sm text-text',
-                  '[&[data-highlighted]]:bg-contrast',
-                  '[&[data-state="checked"]]:bg-info-backdrop [&[data-state="checked"]]:font-semibold [&[data-state="checked"]]:text-info',
-                )}
-                key={item.value}
-                value={item.value}
-                disabled={item.disabled}
-              >
-                <Select.ItemText>
-                  <div className="flex items-center">
-                    {item.icon ? (
-                      <div className="mr-3 flex">
-                        <Icon type={item.icon} className={item.iconClassName ?? ''} size="small" />
-                      </div>
-                    ) : null}
-                    <div className="text-base lg:text-sm">{item.label}</div>
-                  </div>
-                </Select.ItemText>
-              </Select.Item>
-            ))}
-          </Select.Viewport>
-        </Select.Content>
-      </Select.Portal>
+      <Select.Content
+        position="popper"
+        className={classNames(
+          'w-[var(--radix-select-trigger-width)] rounded border border-border bg-default',
+          classNameOverride.popover,
+        )}
+      >
+        <Select.Viewport>
+          {items.map((item) => (
+            <Select.Item
+              className={classNames(
+                'cursor-pointer bg-transparent py-1.5 px-3.5 text-sm text-text',
+                '[&[data-highlighted]]:bg-contrast',
+                '[&[data-state="checked"]]:bg-info-backdrop [&[data-state="checked"]]:font-semibold [&[data-state="checked"]]:text-info',
+              )}
+              key={item.value}
+              value={item.value}
+              disabled={item.disabled}
+            >
+              <Select.ItemText>
+                <div className="flex items-center">
+                  {item.icon ? (
+                    <div className="mr-3 flex">
+                      <Icon type={item.icon} className={item.iconClassName ?? ''} size="small" />
+                    </div>
+                  ) : null}
+                  <div className="text-base lg:text-sm">{item.label}</div>
+                </div>
+              </Select.ItemText>
+            </Select.Item>
+          ))}
+        </Select.Viewport>
+      </Select.Content>
     </Select.Root>
   )
 }
